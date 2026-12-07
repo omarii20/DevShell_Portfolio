@@ -40,6 +40,38 @@ export default function Terminal() {
 
     terminal.write('\x1b[32mdevshell:~$ \x1b[0m')
 
+    let inputBuffer = ''
+    const inputListener = terminal.onData((data) => {
+        // Handle Enter
+        if (data === '\r') {
+            const command = inputBuffer.trim()
+            terminal.write('\r\n')
+            if (command.length > 0) {
+                console.log('Command:', command)
+            }
+            inputBuffer = ''
+            terminal.write('\x1b[32mdevshell:~$ \x1b[0m')
+            return
+        }
+
+        // Handle Backspace
+        if (data === '\x7f' || data === '\b') {
+            if (inputBuffer.length > 0) {
+                inputBuffer = inputBuffer.slice(0, -1)
+                terminal.write('\b \b')
+                console.log('Input Buffer:', inputBuffer)
+            }
+            return
+        }
+
+        // Handle printable characters
+        if (/^[\x20-\x7E]+$/.test(data)) {
+            inputBuffer += data
+            terminal.write(data)
+            console.log('Input Buffer:', inputBuffer)
+        }
+    })
+
     const resizeObserver = new ResizeObserver(() => {
       fitAddon.fit()
     })
@@ -47,6 +79,7 @@ export default function Terminal() {
     resizeObserver.observe(terminalRef.current)
 
     return () => {
+      inputListener.dispose()
       resizeObserver.disconnect()
       terminal.dispose()
     }
