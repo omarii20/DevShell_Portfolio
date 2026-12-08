@@ -18,6 +18,8 @@ add_executable(devshell_cli
     src/commands/AboutCommand.cpp
     src/commands/SkillsCommand.cpp
     src/commands/ProjectsCommand.cpp
+    src/commands/ExperienceCommand.cpp
+    src/commands/ContactCommand.cpp
 )
 
 target_include_directories(devshell_cli PRIVATE

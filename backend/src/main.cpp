@@ -10,6 +10,8 @@
 #include "commands/AboutCommand.hpp"
 #include "commands/SkillsCommand.hpp"
 #include "commands/ProjectsCommand.hpp"
+#include "commands/ExperienceCommand.hpp"
+#include "commands/ContactCommand.hpp"
 
 int main(){
     try{
@@ -21,6 +23,8 @@ int main(){
         engine.registerCommand(std::make_unique<AboutCommand>(repository));
         engine.registerCommand(std::make_unique<SkillsCommand>(repository));
         engine.registerCommand(std::make_unique<ProjectsCommand>(repository));
+        engine.registerCommand(std::make_unique<ExperienceCommand>(repository));
+        engine.registerCommand(std::make_unique<ContactCommand>(repository));
 
         std::cout << "Welcome to DevShell v1.0\n";
         std::cout << "Type 'help' to see available commands.\n\n";
