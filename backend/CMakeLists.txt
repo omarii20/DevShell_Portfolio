@@ -7,15 +7,25 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(nlohmann_json REQUIRED)
+
 add_executable(devshell_cli
     src/main.cpp
     src/CommandEngine.cpp
     src/CommandParser.cpp
+    src/PortfolioRepository.cpp
     src/commands/HelpCommand.cpp
+    src/commands/AboutCommand.cpp
+    src/commands/SkillsCommand.cpp
+    src/commands/ProjectsCommand.cpp
 )
 
 target_include_directories(devshell_cli PRIVATE
     include
+)
+
+target_link_libraries(devshell_cli PRIVATE
+    nlohmann_json::nlohmann_json
 )
 
 target_compile_options(devshell_cli PRIVATE
