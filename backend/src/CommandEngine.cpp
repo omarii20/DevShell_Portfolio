@@ -2,6 +2,7 @@
 
 #include <utility>
 #include <stdexcept>
+#include <algorithm>
 
 void CommandEngine::registerCommand(std::unique_ptr<Command> command){
     if (!command){
@@ -25,4 +26,24 @@ std::string CommandEngine::execute( const std::string& name, const std::vector<s
     }
 
     return it->second->execute(args);
+}
+
+std::vector<CommandInfo> CommandEngine::getAvailableCommands() const{
+    std::vector<CommandInfo> availableCommands;
+
+    availableCommands.reserve(commands.size());
+
+    for (const auto& [name, command] : commands){
+        availableCommands.push_back({
+            name,
+            command->getDescription()
+        });
+    }
+
+    std::sort(availableCommands.begin(), availableCommands.end(),
+        [](const CommandInfo& a, const CommandInfo& b){
+            return a.name < b.name;
+        });
+
+    return availableCommands;
 }

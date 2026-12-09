@@ -12,6 +12,8 @@
 #include "commands/ProjectsCommand.hpp"
 #include "commands/ExperienceCommand.hpp"
 #include "commands/ContactCommand.hpp"
+#include "commands/ResumeCommand.hpp"
+#include "commands/NeofetchCommand.hpp"
 
 int main(){
     try{
@@ -19,13 +21,15 @@ int main(){
 
         CommandEngine engine;
 
-        engine.registerCommand(std::make_unique<HelpCommand>());
+        engine.registerCommand(std::make_unique<HelpCommand>(engine));
         engine.registerCommand(std::make_unique<AboutCommand>(repository));
         engine.registerCommand(std::make_unique<SkillsCommand>(repository));
         engine.registerCommand(std::make_unique<ProjectsCommand>(repository));
         engine.registerCommand(std::make_unique<ExperienceCommand>(repository));
         engine.registerCommand(std::make_unique<ContactCommand>(repository));
-
+        engine.registerCommand(std::make_unique<ResumeCommand>(repository));
+        engine.registerCommand(std::make_unique<NeofetchCommand>(repository));
+        
         std::cout << "Welcome to DevShell v1.0\n";
         std::cout << "Type 'help' to see available commands.\n\n";
 

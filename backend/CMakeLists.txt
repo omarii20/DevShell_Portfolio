@@ -20,6 +20,8 @@ add_executable(devshell_cli
     src/commands/ProjectsCommand.cpp
     src/commands/ExperienceCommand.cpp
     src/commands/ContactCommand.cpp
+    src/commands/ResumeCommand.cpp
+    src/commands/NeofetchCommand.cpp
 )
 
 target_include_directories(devshell_cli PRIVATE
