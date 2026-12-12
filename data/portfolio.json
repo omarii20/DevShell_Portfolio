@@ -1,0 +1,225 @@
+{
+    "profile": {
+        "name": "Mohamed Omari",
+        "title": "Software Engineer",
+        "focus": "Software Engineer, Full-Stack & Automation",
+        "summary": "Software Engineer with hands-on experience in full-stack and backend application development, cloud technologies, and automation. Solid programming foundation in Python, C, C++, and Go, with good knowledge of Linux, networking protocols, REST APIs, authentication, and debugging. Passionate about developing reliable, scalable, and high-quality software applications."
+    },
+    "contact": {
+        "email": "mohamedomarii44301@gmail.com",
+        "phone": "+972-522-466-716",
+        "github": "https://github.com/omarii20",
+        "linkedin": "https://www.linkedin.com/in/mohamed-omarii-225790128/"
+    },
+    "skills": {
+        "programming": [
+            "C",
+            "C++",
+            "Python",
+            "Go",
+            "JavaScript",
+            "TypeScript"
+        ],
+        "backend": [
+            "Node.js",
+            "Express.js",
+            "REST APIs",
+            "Authentication",
+            "WebSockets"
+        ],
+        "frontend": [
+            "React",
+            "React Native",
+            "Next.js",
+            "HTML",
+            "CSS"
+        ],
+        "systems_and_networking": [
+            "Linux (Ubuntu)",
+            "TCP/IP",
+            "UDP",
+            "Socket Programming",
+            "HTTP/HTTPS"
+        ],
+        "cloud": [
+            "AWS",
+            "Google Cloud Platform (GCP)",
+            "Firebase"
+        ],
+        "engineering_and_tools": [
+            "OOP",
+            "Data Structures",
+            "Algorithms",
+            "Debugging",
+            "Git",
+            "GitHub",
+            "Postman",
+            "Linux CLI"
+        ]
+    },
+    "experience": [
+        {
+            "id": "freelance",
+            "title": "Freelance Software Engineer & Programming Instructor",
+            "start_date": "2020",
+            "end_date": "Present",
+            "responsibilities": [
+                "Develop backend and mobile applications using Node.js, React Native, Firebase, and Google Cloud.",
+                "Build REST APIs, authentication flows, and cloud integrations; debug applications in Linux environments.",
+                "Teach Python, C, C++, algorithms, OOP, and debugging concepts."
+            ]
+        },
+        {
+            "id": "dropx",
+            "title": "Software Developer",
+            "company": "DropX Delivery",
+            "start_date": "2025-06",
+            "end_date": "2026-07",
+            "responsibilities": [
+                "Developed delivery application features and backend integrations, including authentication and real-time communication."
+            ]
+        },
+        {
+            "id": "founder-coders",
+            "title": "Node.js Developer",
+            "company": "Founder & Coders CIC Organization",
+            "start_date": "2017",
+            "end_date": "2019",
+            "responsibilities": [
+                "Developed and maintained Node.js backend applications, REST APIs, and debugging workflows."
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "id": "network",
+            "name": "Network Verification Framework",
+            "type": "Personal Project",
+            "description": "Linux-based network verification and performance testing framework using TCP, UDP, POSIX sockets, multithreading, I/O multiplexing, and Python-based automated testing.",
+            "technologies": [
+                "C",
+                "Python",
+                "Linux",
+                "TCP",
+                "UDP",
+                "POSIX Sockets",
+                "poll",
+                "epoll",
+                "pytest",
+                "Make"
+            ],
+            "repositories": [
+                {
+                    "name": "Source Code",
+                    "url": "https://github.com/omarii20/network-verification-framework"
+                }
+            ],
+            "website_url": null,
+            "featured": true
+        },
+        {
+            "id": "dropx",
+            "name": "DropX Delivery Ecosystem",
+            "type": "Commercial Project",
+            "description": "Delivery platform integrating mobile applications and backend services with REST APIs, authentication, push notifications, and real-time WebSocket communication.",
+            "technologies": [
+                "Node.js",
+                "React Native",
+                "Firebase",
+                "Google Cloud",
+                "REST APIs",
+                "WebSockets"
+            ],
+            "repositories": [
+                {
+                    "name": "Source Code",
+                    "url": "https://github.com/omarii20/DropX-Delivery-Platform"
+                }
+            ],
+            "website_url": "https://dropx.co.il/",
+            "featured": true
+        },
+        {
+            "id": "quote",
+            "name": "Quote Management System",
+            "description": "Full-stack quote management system with a Go backend, React Native mobile frontend, Firebase ID-token authentication, middleware, and business-scoped authorization.",
+            "technologies": [
+                "Go",
+                "React Native",
+                "TypeScript",
+                "Firebase",
+                "REST APIs"
+            ],
+            "repositories": [
+                {
+                    "name": "Backend",
+                    "url": "https://github.com/omarii20/Quote-Project"
+                },
+                {
+                    "name": "Frontend",
+                    "url": "https://github.com/omarii20/Quote-Project-React-Native"
+                }
+            ],
+            "website_url": null,
+            "featured": true
+        },
+        {
+            "id": "stone-art",
+            "name": "Stone Art",
+            "type": "Client Project",
+            "description": "Responsive business website featuring a product catalog, stone collections, and an administrative dashboard for content management.",
+            "technologies": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Tailwind CSS"
+            ],
+            "repositories": [
+                {
+                    "name": "Source Code",
+                    "url": "https://github.com/omarii20/Stone-Art"
+                }
+            ],
+            "website_url": "https://awawde-havana.co.il/",
+            "featured": false
+        }
+    ],
+    "education": [
+        {
+            "degree": "B.Sc. in Computer Science",
+            "institution": "The Open University of Israel",
+            "status": "In Progress"
+        },
+        {
+            "degree": "Practical Software Engineering Diploma",
+            "status": "Completed",
+            "gpa": 89,
+            "gpa_max": 100
+        }
+    ],
+    "certifications": [
+        {
+            "name": "QA Automation Engineer Program",
+            "institution": "Appleseeds / Elevation",
+            "hours": 450
+        }
+    ],
+    "languages": [
+        {
+            "name": "Arabic",
+            "proficiency": "Native"
+        },
+        {
+            "name": "Hebrew",
+            "proficiency": "Native"
+        },
+        {
+            "name": "English",
+            "proficiency": "Full Professional Proficiency"
+        }
+    ],
+    "resume": {
+        "url": "/resume.pdf",
+        "filename": "Mohamed_Omari_CV.pdf"
+    }
+}
