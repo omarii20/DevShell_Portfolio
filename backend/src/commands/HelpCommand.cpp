@@ -1,3 +1,6 @@
+#include <sstream>
+#include <iomanip>
+
 #include "commands/HelpCommand.hpp"
 #include "CommandEngine.hpp"
 
@@ -18,5 +21,17 @@ std::string HelpCommand::execute(const std::vector<std::string>& args) const{
         return "Usage: help";
     }
 
-    return getName() + " - " + getDescription();
+    const auto availableCommands = engine.getAvailableCommands();
+
+    std::ostringstream output;
+
+    output << "Available commands:\n\n";
+    output << std::left;
+
+    for (const auto& command : availableCommands){
+        output << "  " << std::setw(12) << command.name
+               << " - " << command.description << '\n';
+    }
+
+    return output.str();
 }

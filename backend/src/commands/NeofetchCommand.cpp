@@ -3,9 +3,10 @@
 #include <algorithm>
 
 #include "commands/NeofetchCommand.hpp"
+#include "CommandEngine.hpp"
 
-NeofetchCommand::NeofetchCommand(const PortfolioRepository& repository)
-    : repository(repository){
+NeofetchCommand::NeofetchCommand(const PortfolioRepository& repository, const CommandEngine& engine)
+    : repository(repository), engine(engine){
 }
 
 std::string NeofetchCommand::getName() const{
@@ -107,14 +108,14 @@ std::string NeofetchCommand::execute(const std::vector<std::string>& args) const
 
     output << '\n';
 
-    output << "For more information:\n";
-    output << "  about      - Learn more about me\n";
-    output << "  skills     - Explore my technical skills\n";
-    output << "  projects   - View my projects\n";
-    output << "  experience - View my professional experience\n";
-    output << "  contact    - Get in touch\n";
-    output << "  resume     - Download my CV\n";
-    output << "  help       - View all available commands\n";
+    const auto availableCommands = engine.getAvailableCommands();
+
+    output << "For more information:\n\n";
+
+    for (const auto& command : availableCommands){
+        output << "  " << std::setw(12) << command.name
+               << " - " << command.description << '\n';
+    }
 
     return output.str();
 }

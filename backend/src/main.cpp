@@ -28,8 +28,8 @@ int main(){
         engine.registerCommand(std::make_unique<ExperienceCommand>(repository));
         engine.registerCommand(std::make_unique<ContactCommand>(repository));
         engine.registerCommand(std::make_unique<ResumeCommand>(repository));
-        engine.registerCommand(std::make_unique<NeofetchCommand>(repository));
-        
+        engine.registerCommand(std::make_unique<NeofetchCommand>(repository, engine));
+
         std::cout << "Welcome to DevShell v1.0\n";
         std::cout << "Type 'help' to see available commands.\n\n";
 
