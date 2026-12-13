@@ -24,6 +24,8 @@ add_executable(devshell_cli
     src/commands/NeofetchCommand.cpp
     src/commands/EducationCommand.cpp
     src/commands/CertificationsCommand.cpp
+    src/utils/JsonUtils.cpp
+    src/utils/FormatUtils.cpp
 )
 
 target_include_directories(devshell_cli PRIVATE

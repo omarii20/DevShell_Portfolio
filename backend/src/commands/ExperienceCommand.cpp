@@ -1,4 +1,6 @@
 #include "commands/ExperienceCommand.hpp"
+#include "utils/JsonUtils.hpp"
+
 #include <sstream>
 #include <algorithm>
 
@@ -48,13 +50,8 @@ std::string ExperienceCommand::execute(const std::vector<std::string>& args) con
     }
 
     const std::string& argument = args[0];
-
-    auto it = std::find_if(experiences.begin(), experiences.end(), [&argument](const nlohmann::json& experience){
-        const std::string id = experience.at("id").get<std::string>();
-        const bool match = id == argument;
-
-        return match;
-    });
+    
+    auto it = JsonUtils::findById(experiences, argument);
 
     if (it == experiences.end()){
         return "Experience not found: " + argument;
