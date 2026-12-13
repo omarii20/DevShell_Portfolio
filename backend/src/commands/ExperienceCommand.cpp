@@ -3,15 +3,7 @@
 #include <algorithm>
 
 ExperienceCommand::ExperienceCommand(const PortfolioRepository& repository)
-    : repository(repository){
-}
-
-std::string ExperienceCommand::getName() const{
-    return "experience";
-}
-
-std::string ExperienceCommand::getDescription() const{
-    return "Display professional work experience";
+    : PortfolioCommand(repository, "experience", "Display professional work experience"){
 }
 
 std::string ExperienceCommand::formatExperience(const nlohmann::json& experience){

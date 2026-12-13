@@ -3,15 +3,7 @@
 #include <algorithm>
 
 ProjectsCommand::ProjectsCommand(const PortfolioRepository& repository)
-    : repository(repository){
-}
-
-std::string ProjectsCommand::getName() const{
-    return "projects";
-}
-
-std::string ProjectsCommand::getDescription() const{
-    return "Display portfolio projects and project details";
+    : PortfolioCommand(repository, "projects", "Display portfolio projects and project details"){
 }
 
 std::string ProjectsCommand::formatProject(const nlohmann::json& project){

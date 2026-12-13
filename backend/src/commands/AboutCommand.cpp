@@ -2,15 +2,7 @@
 #include <sstream>
 
 AboutCommand::AboutCommand(const PortfolioRepository& repository)
-    : repository(repository){
-}
-
-std::string AboutCommand::getName() const{
-    return "about";
-}
-
-std::string AboutCommand::getDescription() const{
-    return "Display developer profile information";
+    : PortfolioCommand(repository, "about", "Display developer profile information"){
 }
 
 std::string AboutCommand::execute(const std::vector<std::string>& args) const{
