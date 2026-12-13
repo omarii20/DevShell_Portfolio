@@ -1,8 +1,8 @@
 #include <sstream>
-#include <iomanip>
 
 #include "commands/HelpCommand.hpp"
 #include "CommandEngine.hpp"
+#include "utils/FormatUtils.hpp"
 
 HelpCommand::HelpCommand(const CommandEngine& engine)
     : Command("help", "Display available commands"), engine(engine){
@@ -20,10 +20,7 @@ std::string HelpCommand::execute(const std::vector<std::string>& args) const{
     output << "Available commands:\n\n";
     output << std::left;
 
-    for (const auto& command : availableCommands){
-        output << "  " << std::setw(12) << command.name
-               << " - " << command.description << '\n';
-    }
+    output << FormatUtils::formatCommandList(availableCommands);
 
     return output.str();
 }

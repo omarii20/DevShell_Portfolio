@@ -1,6 +1,6 @@
 #include <sstream>
-#include <iomanip>
 #include <algorithm>
+#include "utils/FormatUtils.hpp"
 
 #include "commands/NeofetchCommand.hpp"
 #include "CommandEngine.hpp"
@@ -103,11 +103,7 @@ std::string NeofetchCommand::execute(const std::vector<std::string>& args) const
     const auto availableCommands = engine.getAvailableCommands();
 
     output << "For more information:\n\n";
-
-    for (const auto& command : availableCommands){
-        output << "  " << std::setw(12) << command.name
-               << " - " << command.description << '\n';
-    }
+    output << FormatUtils::formatCommandList(availableCommands);
 
     return output.str();
 }

@@ -1,4 +1,6 @@
 #include "commands/ProjectsCommand.hpp"
+#include "utils/JsonUtils.hpp"
+
 #include <sstream>
 #include <algorithm>
 
@@ -74,10 +76,8 @@ std::string ProjectsCommand::execute(const std::vector<std::string>& args) const
         return output.str();
     }
 
-    auto it = std::find_if(projects.begin(), projects.end(), [&argument](const nlohmann::json& project){
-        return project.at("id").get<std::string>() == argument;
-    });
-
+    auto it = JsonUtils::findById(projects, argument);
+    
     if (it == projects.end()){
         return "Project not found: " + argument;
     }
