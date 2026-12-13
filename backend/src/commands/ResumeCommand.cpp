@@ -2,15 +2,7 @@
 #include <sstream>
 
 ResumeCommand::ResumeCommand(const PortfolioRepository& repository)
-    : repository(repository){
-}
-
-std::string ResumeCommand::getName() const{
-    return "resume";
-}
-
-std::string ResumeCommand::getDescription() const{
-    return "Display resume download information";
+    : PortfolioCommand(repository, "resume", "Display resume download information"){
 }
 
 std::string ResumeCommand::execute(const std::vector<std::string>& args) const{

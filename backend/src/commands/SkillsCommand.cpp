@@ -2,16 +2,9 @@
 #include <sstream>
 
 SkillsCommand::SkillsCommand(const PortfolioRepository& repository)
-    : repository(repository){
+    : PortfolioCommand(repository, "skills", "Display technical skills by category"){
 }
 
-std::string SkillsCommand::getName() const{
-    return "skills";
-}
-
-std::string SkillsCommand::getDescription() const{
-    return "Display technical skills by category";
-}
 std::string SkillsCommand::execute(const std::vector<std::string>& args) const{
     if (args.size() > 1){
         return "Usage: skills [category]";

@@ -22,6 +22,8 @@ add_executable(devshell_cli
     src/commands/ContactCommand.cpp
     src/commands/ResumeCommand.cpp
     src/commands/NeofetchCommand.cpp
+    src/commands/EducationCommand.cpp
+    src/commands/CertificationsCommand.cpp
 )
 
 target_include_directories(devshell_cli PRIVATE

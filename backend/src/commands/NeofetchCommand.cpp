@@ -6,15 +6,7 @@
 #include "CommandEngine.hpp"
 
 NeofetchCommand::NeofetchCommand(const PortfolioRepository& repository, const CommandEngine& engine)
-    : repository(repository), engine(engine){
-}
-
-std::string NeofetchCommand::getName() const{
-    return "neofetch";
-}
-
-std::string NeofetchCommand::getDescription() const{
-    return "Display developer information and DevShell ASCII art";
+    : PortfolioCommand(repository, "neofetch", "Display developer information and DevShell ASCII art"), engine(engine){
 }
 
 std::vector<std::string> NeofetchCommand::splitLines(const std::string& text){
