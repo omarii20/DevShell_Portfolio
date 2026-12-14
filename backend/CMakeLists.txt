@@ -9,8 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(nlohmann_json REQUIRED)
 
-add_executable(devshell_cli
-    src/main.cpp
+add_library(devshell_core STATIC
     src/CommandEngine.cpp
     src/CommandParser.cpp
     src/PortfolioRepository.cpp
@@ -28,16 +27,22 @@ add_executable(devshell_cli
     src/utils/FormatUtils.cpp
 )
 
-target_include_directories(devshell_cli PRIVATE
-    include
+target_include_directories(devshell_core PUBLIC include)
+
+target_compile_options(devshell_core PRIVATE
+    -Wall
+    -Wextra
+    -Wpedantic
 )
 
-target_link_libraries(devshell_cli PRIVATE
-    nlohmann_json::nlohmann_json
-)
+target_link_libraries(devshell_core PUBLIC nlohmann_json::nlohmann_json)
+
+add_executable(devshell_cli src/main.cpp)
 
 target_compile_options(devshell_cli PRIVATE
     -Wall
     -Wextra
     -Wpedantic
 )
+
+target_link_libraries(devshell_cli PRIVATE devshell_core)
