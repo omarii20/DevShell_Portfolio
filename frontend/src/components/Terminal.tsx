@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Terminal as XTerm } from '@xterm/xterm'
 import { FitAddon } from '@xterm/addon-fit'
-
+import { WebLinksAddon } from '@xterm/addon-web-links'
 import '@xterm/xterm/css/xterm.css'
+import { executeCommand, getAvailableCommands } from '../services/terminalApi'
+import { TerminalColors, TerminalTheme, colorize } from '../utils/terminalColors'
+import { formatOutput, formatCommandList } from '../utils/terminalFormatter'
 
 export default function Terminal() {
 
@@ -13,53 +16,124 @@ export default function Terminal() {
     if (!terminalRef.current) return
 
     const terminal = new XTerm({
-      cursorBlink: true,
-      cursorStyle: 'block',
-      fontSize: 14,
-      fontFamily: 'monospace',
-
-      theme: {
-        background: '#0d151c',
-        foreground: '#e2e8f0',
-        cursor: '#4ade80',
-        green: '#4ade80',
-      },
+        cursorBlink: true,
+        cursorStyle: 'block',
+        fontSize: 14,
+        fontFamily: 'monospace',
+        theme: TerminalTheme,
     })
 
     const fitAddon = new FitAddon()
+    const webLinksAddon = new WebLinksAddon()
 
     terminal.loadAddon(fitAddon)
+    terminal.loadAddon(webLinksAddon)
+
     terminal.open(terminalRef.current)
 
     fitAddon.fit()
 
-    terminal.writeln('\x1b[32mWelcome to DevShell v1.0\x1b[0m')
+    terminal.writeln(colorize('Welcome to DevShell v1.0', TerminalColors.green))
     terminal.writeln('')
     terminal.writeln('Explore my portfolio using terminal commands.')
     terminal.writeln('')
-
-    terminal.write('\x1b[32mdevshell:~$ \x1b[0m')
+    terminal.writeln(
+        `Type ${colorize('help', TerminalColors.green)} to view available commands.`
+    )
+    terminal.writeln(
+        `Type ${colorize('clear', TerminalColors.green)} to clear the terminal.`
+    )
+    terminal.writeln('')
+    terminal.write(colorize('devshell:~$ ', TerminalColors.green))
 
     let inputBuffer = ''
+    let isExecuting = false
+    let isDisposed = false
+
+    const handleCommand = async (command: string) => {
+      isExecuting = true
+
+      try {
+            if (command === 'help'){
+              const commands = await getAvailableCommands()
+
+              if (isDisposed) return
+
+              const output = formatCommandList(commands)
+              terminal.writeln(output.replace(/\r?\n/g, '\r\n'))
+
+              return
+          }
+
+          const response = await executeCommand(command)
+
+          if (isDisposed) return
+
+          const output = formatOutput(response.output, response.success, command)
+
+          terminal.writeln(output.replace(/\r?\n/g, '\r\n'))
+      }
+      catch {
+          if (isDisposed) return
+
+          terminal.writeln(
+              colorize('Unable to communicate with the server.', TerminalColors.red)
+          )      
+      }
+      finally {
+          isExecuting = false
+
+          if (!isDisposed) {
+              terminal.write(colorize('devshell:~$ ', TerminalColors.green))
+          }
+      }
+  }
+
     const inputListener = terminal.onData((data) => {
-        // Handle Enter
-        if (data === '\r') {
-            const command = inputBuffer.trim()
-            terminal.write('\r\n')
-            if (command.length > 0) {
-                console.log('Command:', command)
-            }
+        if(isExecuting || isDisposed) return
+
+        // Handle Ctrl+C
+        if (data === '\x03'){
             inputBuffer = ''
-            terminal.write('\x1b[32mdevshell:~$ \x1b[0m')
+
+            terminal.write('^C\r\n')
+            terminal.write(colorize('devshell:~$ ', TerminalColors.green))
+
             return
         }
 
+        // Handle Enter
+        if(data === '\r') {
+            const command = inputBuffer.trim()
+
+            terminal.write('\r\n')
+
+            inputBuffer = ''
+
+            // Handle empty input locally
+            if (command.length === 0) {
+                terminal.write(colorize('devshell:~$ ', TerminalColors.green))
+                return
+            }
+
+            // Handle clear command locally
+            if (command === 'clear'){
+                terminal.clear()
+                terminal.write(colorize('devshell:~$ ', TerminalColors.green))
+                return
+            }
+
+            // Execute command through the C++ backend
+            void handleCommand(command)
+
+          return
+        }
+
         // Handle Backspace
-        if (data === '\x7f' || data === '\b') {
-            if (inputBuffer.length > 0) {
+        if(data === '\x7f' || data === '\b') {
+            if(inputBuffer.length > 0) {
                 inputBuffer = inputBuffer.slice(0, -1)
                 terminal.write('\b \b')
-                console.log('Input Buffer:', inputBuffer)
             }
             return
         }
@@ -68,7 +142,6 @@ export default function Terminal() {
         if (/^[\x20-\x7E]+$/.test(data)) {
             inputBuffer += data
             terminal.write(data)
-            console.log('Input Buffer:', inputBuffer)
         }
     })
 
@@ -79,6 +152,7 @@ export default function Terminal() {
     resizeObserver.observe(terminalRef.current)
 
     return () => {
+      isDisposed = true
       inputListener.dispose()
       resizeObserver.disconnect()
       terminal.dispose()
