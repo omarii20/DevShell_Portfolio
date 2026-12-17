@@ -94,6 +94,7 @@
         {
             "id": "network",
             "name": "Network Verification Framework",
+            "icon": "network",
             "type": "Personal Project",
             "description": "Linux-based network verification and performance testing framework using TCP, UDP, POSIX sockets, multithreading, I/O multiplexing, and Python-based automated testing.",
             "technologies": [
@@ -120,6 +121,7 @@
         {
             "id": "dropx",
             "name": "DropX Delivery Ecosystem",
+            "icon": "truck",
             "type": "Commercial Project",
             "description": "Delivery platform integrating mobile applications and backend services with REST APIs, authentication, push notifications, and real-time WebSocket communication.",
             "technologies": [
@@ -142,6 +144,8 @@
         {
             "id": "quote",
             "name": "Quote Management System",
+            "icon": "code",
+            "type": "Client Project",
             "description": "Full-stack quote management system with a Go backend, React Native mobile frontend, Firebase ID-token authentication, middleware, and business-scoped authorization.",
             "technologies": [
                 "Go",
@@ -166,6 +170,7 @@
         {
             "id": "stone-art",
             "name": "Stone Art",
+            "icon": "code",
             "type": "Client Project",
             "description": "Responsive business website featuring a product catalog, stone collections, and an administrative dashboard for content management.",
             "technologies": [
