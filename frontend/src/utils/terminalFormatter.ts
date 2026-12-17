@@ -38,6 +38,10 @@ export function formatOutput(output: string, success: boolean, command: string):
         formattedOutput = formatResume(formattedOutput)
     }
 
+    if (commandName === 'help' || commandName === 'neofetch'){
+        formattedOutput = formatCommandNames(formattedOutput)
+    }
+
     formattedOutput = formatLabels(formattedOutput)
     formattedOutput = formatUrls(formattedOutput)
 
@@ -74,7 +78,7 @@ function isCommandError(output: string): boolean{
 }
 
 function formatLabels(output: string): string{
-    const labelsRegex = /^([ \t]*)(ID:|Type:|Featured:|Technologies:|Repositories:|Website:|Responsibilities:|Company:|Period:|Source Code:|Backend:|Frontend:|Institution:|Status:|Duration:|GPA:|Resume:|Download:|Email:|Phone|GitHub|LinkedIn)/gm
+    const labelsRegex = /^([ \t]*)(ID:|Type:|Featured:|Technologies:|Repositories:|Website:|Responsibilities:|Company:|Period:|Source Code:|Backend:|Frontend:|Institution:|Status:|Duration:|GPA:|Resume:|Download:|Email:|Phone:|GitHub:|LinkedIn:)/gm
 
     return output.replace(labelsRegex, (_, spacing, label) => {
         return spacing + colorize(label, TerminalColors.gray)
@@ -117,4 +121,16 @@ export function formatCommandList(commands: CommandInfo[]): string{
     return commands.map(command => {
         return `${command.name.padEnd(maxWidth)} - ${command.description}`
     }).join('\n')
+}
+
+function formatCommandNames(output: string): string{
+    const commandRegex = /^([ \t]*)([a-z][a-z0-9_-]*)([ \t]+)(-)([ \t]+)/gm
+
+    return output.replace(commandRegex, (_, indent, name, spacing, separator, trailingSpace) => {
+        return indent +
+               colorize(name, TerminalColors.green) +
+               spacing +
+               colorize(separator, TerminalColors.gray) +
+               trailingSpace
+    })
 }
