@@ -55,15 +55,17 @@ export default function Terminal() {
 
       try {
             if (command === 'help'){
-              const commands = await getAvailableCommands()
+                const commands = await getAvailableCommands()
 
-              if (isDisposed) return
+                if (isDisposed) return
 
-              const output = formatCommandList(commands)
-              terminal.writeln(output.replace(/\r?\n/g, '\r\n'))
+                const output = formatCommandList(commands)
+                const formattedOutput = formatOutput(output, true, command)
 
-              return
-          }
+                terminal.writeln(formattedOutput.replace(/\r?\n/g, '\r\n'))
+
+                return
+            }
 
           const response = await executeCommand(command)
 

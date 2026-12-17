@@ -65,6 +65,48 @@ int main(){
             }
         });
 
+        // Get portfolio projects
+        CROW_ROUTE(app, "/api/portfolio/projects")
+        .methods(crow::HTTPMethod::GET)([&repository](){
+            try{
+                nlohmann::json response = {
+                    {"success", true},
+                    {"projects", repository.getProjects()}
+                };
+
+                crow::response result(200, response.dump());
+                result.set_header("Content-Type", "application/json");
+
+                return result;
+            }
+            catch (const std::exception& e){
+                std::cerr << e.what() << '\n';
+
+                return createResponse(500, false, "Failed to retrieve projects");
+            }
+        });
+
+        // Get portfolio profile
+        CROW_ROUTE(app, "/api/portfolio/profile")
+        .methods(crow::HTTPMethod::GET)([&repository](){
+            try{
+                nlohmann::json response = {
+                    {"success", true},
+                    {"profile", repository.getProfile()}
+                };
+
+                crow::response result(200, response.dump());
+                result.set_header("Content-Type", "application/json");
+
+                return result;
+            }
+            catch (const std::exception& e){
+                std::cerr << e.what() << '\n';
+
+                return createResponse(500, false, "Failed to retrieve profile");
+            }
+        });
+
         // Execute a terminal command
         CROW_ROUTE(app, "/api/terminal/execute")
         .methods(crow::HTTPMethod::POST)([&engine](const crow::request& req){
