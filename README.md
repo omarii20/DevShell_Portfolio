@@ -121,6 +121,38 @@ flowchart TD
 
 This design keeps business logic independent of the presentation and transport layers. New commands can be implemented and registered without redesigning the terminal or HTTP routing.
 
+## Data-Driven Architecture & Extensibility
+
+DevShell Portfolio follows a **data-driven architecture**, using `data/portfolio.json` as the **Single Source of Truth (SSOT)** for portfolio content.
+
+The C++ backend loads portfolio data and exposes it through REST APIs, while the React frontend dynamically renders the information received from the server.
+
+### Adding a New Project
+
+Adding a new project requires only updating the `projects` array in `portfolio.json`. No modifications to the C++ backend or React frontend are required.
+
+The system automatically:
+
+- Displays the new project in the project cards.
+- Includes it in Featured Projects when `featured` is set to `true`.
+- Includes it in the View All Projects section.
+- Makes it accessible through the `projects <id>` terminal command.
+- Updates the total project count displayed by `neofetch`.
+
+The same approach applies to skills, experience, education, certifications, and other portfolio information supported by the existing data structure.
+
+After merging changes into the `main` branch, Vercel automatically builds and deploys the updated application.
+
+### Architecture Benefits
+
+- Single Source of Truth (SSOT)
+- Separation of data and application logic
+- Dynamic content rendering
+- Easy maintenance and extensibility
+- No hardcoded project cards
+- Reduced code duplication
+- No database required
+
 ## REST API
 
 | Method | Endpoint | Purpose |
