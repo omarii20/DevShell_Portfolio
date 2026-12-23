@@ -142,6 +142,34 @@
             "featured": true
         },
         {
+            "id": "portfolio",
+            "name": "DevShell Portfolio",
+            "icon": "code",
+            "type": "Personal Project",
+            "description": "Interactive terminal-based developer portfolio featuring a C++20 command engine, object-oriented design, REST APIs, and a React frontend. Containerized using a multi-stage Docker build with Nginx as a reverse proxy and Crow as an internal HTTP server, deployed on Vercel with automated GitHub deployments.",
+            "technologies": [
+                "C++20",
+                "Crow",
+                "CMake",
+                "React",
+                "TypeScript",
+                "Tailwind CSS",
+                "xterm.js",
+                "Linux",
+                "Nginx",
+                "Docker",
+                "Vercel"
+            ],
+            "repositories": [
+                {
+                    "name": "Source Code",
+                    "url": "https://github.com/omarii20/DevShell_Portfolio"
+                }
+            ],
+            "website_url": "https://devshell-portfolio.vercel.app",
+            "featured": true
+        },
+        {
             "id": "quote",
             "name": "Quote Management System",
             "icon": "code",
