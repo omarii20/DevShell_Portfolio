@@ -2,6 +2,7 @@ import Header from './components/Header'
 import HeroSection from './components/HeroSection'
 import FeaturedProjects from './components/FeaturedProjects'
 import Footer from './components/Footer'
+import { Analytics } from "@vercel/analytics/react";
 
 function App(){
     return (
@@ -15,6 +16,7 @@ function App(){
             </main>
 
             <Footer />
+            <Analytics />
 
         </div>
     )
